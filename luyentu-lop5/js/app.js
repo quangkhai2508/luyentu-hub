@@ -5,6 +5,7 @@ window.LuyenTuKids = window.LuyenTuKids || {};
 
 (function (App) {
   let currentRoute = 'dashboard';
+  let deckFilter = 'all'; // 'all' | 'g4-t1' | 'g4-t2' | 'g5' | 'custom'
 
   function escapeHtml(str) {
     return String(str || '')
@@ -49,7 +50,19 @@ window.LuyenTuKids = window.LuyenTuKids || {};
   function renderDashboard(container) {
     const p = App.Store.getProfile();
     const g = App.Store.getGlobalStats();
-    const decks = App.Store.getAllDecks();
+    const allDecks = App.Store.getAllDecks();
+    const g4T1Count = allDecks.filter(d => /^g4-u([1-9]|10)-/.test(d.id)).length;
+    const g4T2Count = allDecks.filter(d => /^g4-u(1[1-9]|20)-/.test(d.id)).length;
+    const g5Count = allDecks.filter(d => !d.id.startsWith('g4-u') && !App.Store.isCustomDeck(d.id)).length;
+    const customCount = allDecks.filter(d => App.Store.isCustomDeck(d.id)).length;
+
+    const decks = allDecks.filter(d => {
+      if (deckFilter === 'g4-t1') return /^g4-u([1-9]|10)-/.test(d.id);
+      if (deckFilter === 'g4-t2') return /^g4-u(1[1-9]|20)-/.test(d.id);
+      if (deckFilter === 'g5') return !d.id.startsWith('g4-u') && !App.Store.isCustomDeck(d.id);
+      if (deckFilter === 'custom') return App.Store.isCustomDeck(d.id);
+      return true;
+    });
     const dailyPct = Math.min(100, Math.round(((p.dailyReviewed || 0) / (p.dailyGoal || 10)) * 100));
 
     container.innerHTML = `
@@ -105,8 +118,16 @@ window.LuyenTuKids = window.LuyenTuKids || {};
 
       <!-- Vocabulary Decks Library -->
       <div class="section-head">
-        <h2 class="section-title">📚 Kho Bộ Thẻ Flashcard Động Lớp 5</h2>
+        <h2 class="section-title">📚 Kho Bộ Thẻ Flashcard Động (${allDecks.length} bộ · ${g.totalCards} từ)</h2>
         <button type="button" class="btn btn-primary btn-sm" id="btnAddDeckTop">➕ Thêm / Nhập Bộ Thẻ Động</button>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <button type="button" class="btn btn-sm ${deckFilter === 'all' ? 'btn-primary' : 'btn-outline'}" data-filter="all">Tất cả (${allDecks.length})</button>
+        <button type="button" class="btn btn-sm ${deckFilter === 'g4-t1' ? 'btn-primary' : 'btn-outline'}" data-filter="g4-t1">📗 Lớp 4 · HK1 (Unit 1–10 · ${g4T1Count})</button>
+        <button type="button" class="btn btn-sm ${deckFilter === 'g4-t2' ? 'btn-primary' : 'btn-outline'}" data-filter="g4-t2">📘 Lớp 4 · HK2 (Unit 11–20 · ${g4T2Count})</button>
+        <button type="button" class="btn btn-sm ${deckFilter === 'g5' ? 'btn-primary' : 'btn-outline'}" data-filter="g5">🚀 Lớp 5 (${g5Count})</button>
+        ${customCount ? `<button type="button" class="btn btn-sm ${deckFilter === 'custom' ? 'btn-primary' : 'btn-outline'}" data-filter="custom">✨ Tự thêm (${customCount})</button>` : ''}
       </div>
 
       <div class="deck-grid">
@@ -172,6 +193,13 @@ window.LuyenTuKids = window.LuyenTuKids || {};
     container.querySelector('#btnHeroGames').onclick = () => go('games');
     container.querySelector('#btnAddDeckTop').onclick = () => go('studio');
     container.querySelector('#btnViewAllGames').onclick = () => go('games');
+
+    container.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.onclick = () => {
+        deckFilter = btn.dataset.filter;
+        renderDashboard(container);
+      };
+    });
 
     container.querySelectorAll('[data-study-deck]').forEach(btn => {
       btn.onclick = () => go('flashcard', { mode: 'deck', deckId: btn.dataset.studyDeck });
