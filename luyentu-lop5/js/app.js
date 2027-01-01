@@ -27,7 +27,14 @@ window.LuyenTuKids = window.LuyenTuKids || {};
     const g = App.Store.getGlobalStats();
 
     const logo = document.getElementById('navAvatar');
-    if (logo) logo.textContent = p.avatar || '🚀';
+    if (logo) {
+      if (String(p.avatar || '').startsWith('http')) {
+        logo.innerHTML = `<img src="${p.avatar}" alt="Avatar" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;border-radius:14px;" />`;
+        logo.style.overflow = 'hidden';
+      } else {
+        logo.textContent = p.avatar || '🚀';
+      }
+    }
     const sub = document.getElementById('navUserSub');
     if (sub) sub.textContent = `${p.name} · Cấp ${g.level}`;
     const streak = document.getElementById('statStreak');

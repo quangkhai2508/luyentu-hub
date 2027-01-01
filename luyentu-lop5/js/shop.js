@@ -155,7 +155,13 @@ window.LuyenTuKids = window.LuyenTuKids || {};
     { id: '🤖', name: 'Robot AI Nhí', price: 40 },
     { id: '🐱', name: 'Mèo Học Giỏi', price: 30 },
     { id: '🦄', name: 'Kỳ Lân Phép Thuật', price: 50 },
-    { id: '🐉', name: 'Rồng Con Dũng Cảm', price: 65 }
+    { id: '🐉', name: 'Rồng Con Dũng Cảm', price: 65 },
+    // Ultra-Rare Legendary Meme Avatars (10,000+ Xu!)
+    { id: 'https://imgflip.com/s/meme/Doge.jpg', name: '👑 Avatar Doge Huyền Thoại', price: 10000, isMeme: true, rarity: 'Thần thoại' },
+    { id: 'https://imgflip.com/s/meme/Surprised-Pikachu.jpg', name: '⚡ Avatar Pikachu Ngạc Nhiên', price: 12000, isMeme: true, rarity: 'Thần thoại' },
+    { id: 'https://imgflip.com/s/meme/Grumpy-Cat.jpg', name: '😾 Avatar Grumpy Cat', price: 15000, isMeme: true, rarity: 'Siêu cấp' },
+    { id: 'https://imgflip.com/s/meme/Roll-Safe-Think-About-It.jpg', name: '🧠 Avatar Roll Safe Não To', price: 18000, isMeme: true, rarity: 'Tối thượng' },
+    { id: 'https://imgflip.com/s/meme/Buff-Doge-vs-Cheems.png', name: '💎 Avatar Buff Doge Tối Thượng', price: 25000, isMeme: true, rarity: 'Vô địch' }
   ];
 
   const THEMES = [
@@ -221,7 +227,11 @@ window.LuyenTuKids = window.LuyenTuKids || {};
         <div class="card" style="padding:20px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:20px;">
           <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
             <div style="width:64px;height:64px;border-radius:20px;background:var(--surface-tint);border:2px solid var(--primary);font-size:34px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
-              ${eqMemeObj ? `<img src="${eqMemeObj.url}" alt="${eqMemeObj.name}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;" />` : p.avatar}
+              ${eqMemeObj
+                ? `<img src="${eqMemeObj.url}" alt="${eqMemeObj.name}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;" />`
+                : (String(p.avatar || '').startsWith('http')
+                    ? `<img src="${p.avatar}" alt="Avatar Meme" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;" />`
+                    : p.avatar)}
             </div>
             <div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -309,21 +319,29 @@ window.LuyenTuKids = window.LuyenTuKids || {};
           }).join('')}
         </div>
 
-        <!-- Shop Section 2: Avatars -->
-        <div class="section-head"><h3 class="section-title">🎭 Đổi Avatar Nhân Vật</h3></div>
+        <!-- Shop Section 2: Avatars (including 10,000+ Xu Meme Avatars!) -->
+        <div class="section-head"><h3 class="section-title">🎭 Đổi Avatar Nhân Vật & Avatar Meme Siêu Hiếm (10.000+ Xu)</h3></div>
         <div class="shop-grid">
           ${AVATARS.map(a => {
             const owned = p.ownedAvatars.includes(a.id);
             const equipped = !p.equippedMeme && p.avatar === a.id;
+            const formattedPrice = a.price.toLocaleString('vi-VN');
+            const avatarVisual = a.isMeme
+              ? `<div style="position:relative;width:76px;height:76px;border-radius:50%;overflow:hidden;border:3px solid ${owned ? '#10b981' : '#f59e0b'};background:#0f172a;">
+                   <img src="${a.id}" alt="${a.name}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;${owned ? '' : 'filter:grayscale(0.55) brightness(0.75);'}" />
+                   ${owned ? '' : '<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;">🔒</span>'}
+                 </div>`
+              : `<div style="font-size:42px;">${a.id}</div>`;
             return `
-              <div class="shop-item ${equipped ? 'equipped' : ''}">
-                <div style="font-size:42px;">${a.id}</div>
-                <strong style="font-size:14.5px;">${a.name}</strong>
+              <div class="shop-item ${equipped ? 'equipped' : ''}" style="${a.isMeme ? 'border-color:#f59e0b;box-shadow:0 6px 18px rgba(245,158,11,0.14);' : ''}">
+                ${a.rarity ? `<span class="pill" style="background:rgba(245,158,11,0.2);border-color:#f59e0b;font-size:11px;">${a.rarity}</span>` : ''}
+                ${avatarVisual}
+                <strong style="font-size:14px;">${a.name}</strong>
                 ${equipped
                   ? '<span class="pill" style="background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.45);">✅ Đang dùng</span>'
                   : owned
                     ? `<button type="button" class="btn btn-outline btn-sm" data-equip-av="${a.id}">Trang bị</button>`
-                    : `<button type="button" class="btn btn-primary btn-sm" data-buy-av="${a.id}" data-price="${a.price}">💰 Đổi ${a.price} Xu</button>`
+                    : `<button type="button" class="btn btn-primary btn-sm" data-buy-av="${a.id}" data-price="${a.price}">💰 Đổi ${formattedPrice} Xu</button>`
                 }
               </div>
             `;
