@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuyệnTừ Hub — Chọn Học Từ Cho Ca hoặc Luyện Từ IELTS</title>
+  <style>
+    :root {
+      --bg: #f3f6fc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --kids: #4f46e5;
+      --kids-grad: linear-gradient(135deg, #4f46e5 0%, #9333ea 55%, #ec4899 100%);
+      --ielts: #0f766e;
+      --ielts-grad: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
+      --font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(13, 148, 136, 0.14), transparent 38%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+    }
+    .hub-wrap {
+      width: 100%;
+      max-width: 980px;
+    }
+    .hub-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .hub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1e3a8a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .hub-title {
+      margin: 12px 0 8px;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .hub-sub {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .mode-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .mode-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.12);
+    }
+    .mode-card.kids:hover { border-color: #6366f1; }
+    .mode-card.ielts:hover { border-color: #0d9488; }
+
+    .mode-hero {
+      padding: 24px 24px 20px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+    .mode-card.kids .mode-hero { background: var(--kids-grad); }
+    .mode-card.ielts .mode-hero { background: var(--ielts-grad); }
+
+    .mode-hero::after {
+      content: "";
+      position: absolute;
+      right: -35px;
+      top: -35px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .mode-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.20);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+    .mode-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.2);
+      margin-bottom: 8px;
+    }
+    .mode-hero h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .mode-hero p {
+      margin: 0;
+      font-size: 13.5px;
+      opacity: 0.94;
+      line-height: 1.45;
+    }
+    .mode-body {
+      padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 14px;
+    }
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .live-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .cta-btn {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+      border: none;
+      transition: filter 0.16s ease;
+    }
+    .mode-card.kids .cta-btn { background: var(--kids-grad); }
+    .mode-card.ielts .cta-btn { background: var(--ielts-grad); }
+    .mode-card:hover .cta-btn { filter: brightness(1.06); }
+
+    .hub-footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .hub-title { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hub-wrap">
+    <header class="hub-header">
+      <div class="hub-badge">✨ LuyệnTừ Studio · Flashcard Động + SRS + 5 Mini Game</div>
+      <h1 class="hub-title">Chọn Không Gian Luyện Từ Vựng</h1>
+      <p class="hub-sub">Chuyển đổi nhanh giữa chương trình cho bé tiểu học lớp 5 và lộ trình học thuật IELTS Band 6.5–8.5+</p>
+    </header>
+
+    <section class="cards-grid">
+      <!-- Mode 1: Kids Grade 5 -->
+      <a href="luyentu-lop5/index.html" class="mode-card kids" id="linkKids">
+        <div class="mode-hero">
+          <div class="mode-icon">🎒</div>
+          <span class="mode-tag">Global Success 5 · Cambridge A2 Flyers</span>
+          <h2>Học Từ Cho Ca</h2>
+          <p>Flashcard động chạm tranh tương tác cực vui giúp bé lớp 5 hào hứng tự giác học tiếng Anh mỗi ngày.</p>
+        </div>
+        <div class="mode-body">
+          <ul class="feature-list">
+            <li>🎨 <span><strong>Tranh SVG động tương tác</strong> + hiệu ứng âm thanh sinh động</span></li>
+            <li>🗣️ <span><strong>Cách đọc kiểu Việt hóa</strong> ở mặt sau kèm đọc chậm 🐢</span></li>
+            <li>👩‍🏫 <span><strong>Mẹo cô giáo</strong> + Thử thách 5 giây + 5 Mini Game & Cửa hàng quà</span></li>
+          </ul>
+          <div class="live-stats" id="statsKids">
+            <span>📚 3 bộ thẻ có sẵn</span> · <span>🎮 5 Mini Game</span>
+          </div>
+          <div class="cta-btn">🚀 Vào Học Từ Cho Ca →</div>
+        </div>
+      </a>
+
+      <!-- Mode 2: IELTS Academic -->
+      <a href="luyentu-ielts/index.html" class="mode-card ielts" id="linkIelts">
+        <div class="mode-hero">
+          <div class="mode-icon">🎓</div>
+          <span class="mode-tag">Cambridge Dictionary · Band 6.5 – 8.5+</span>
+          <h2>LuyệnTừ IELTS (Học Thuật)</h2>
+          <p>Luyện Lexical Resource bài bản với từ đa nghĩa Cambridge, Paraphrase, Collocation Band 8+ và SRS.</p>
+        </div>
+        <div class="mode-body">
+          <ul class="feature-list">
+            <li>📖 <span><strong>Chuẩn IPA Cambridge UK/US</strong> (không đọc Việt hóa) + link tra trực tiếp</span></li>
+            <li>📚 <span><strong>Tab Các nghĩa khác (Polysemy)</strong> đầy đủ sắc thái ngữ cảnh Reading/Listening</span></li>
+            <li>🔁 <span><strong>Ghép đôi Paraphrase</strong>, Dictation chính tả, Mẹo Giám khảo IELTS</span></li>
+          </ul>
+          <div class="live-stats" id="statsIelts">
+            <span>📚 5 bộ IELTS (25 từ)</span> · <span>🎮 5 Mini Game</span>
+          </div>
+          <div class="cta-btn">🎯 Vào luyện LuyệnTừ IELTS →</div>
+        </div>
+      </a>
+    </section>
+
+    <footer class="hub-footer">
+      💡 Mẹo: Bên trong mỗi trang web cũng có sẵn nút <strong>⇄ Chuyển nhanh</strong> trên thanh công cụ để đổi qua lại giữa 2 chế độ bất cứ lúc nào!
+    </footer>
+  </main>
+
+  <script>
+    // Show live saved progress from localStorage when opened under the same origin
+    try {
+      const kRaw = localStorage.getItem('luyentu_kids5_v1');
+      if (kRaw) {
+        const k = JSON.parse(kRaw);
+        const p = k.profile || {};
+        const srsCount = Object.values(k.srs || {}).filter(s => s.lastRating === 'easy' || s.status === 'mastered').length;
+        document.getElementById('statsKids').innerHTML =
+          `<span>🔥 Chuỗi ${p.streak || 1} ngày</span> · <span>💰 ${p.coins || 0} Xu</span> · <span>🌟 ${srsCount} từ đã thuộc</span>`;
+      }
+    } catch {}
+
+    try {
+      const iRaw = localStorage.getItem('luyentu_ielts_v1');
+      if (iRaw) {
+        const d = JSON.parse(iRaw);
+        const p = d.profile || {};
+        const srsCount = Object.values(d.srs || {}).filter(s => s.lastRating === 'easy' || s.status === 'mastered').length;
+        document.getElementById('statsIelts').innerHTML =
+          `<span>🔥 Chuỗi ${p.streak || 1} ngày</span> · <span>🎯 Target ${p.targetBand || '7.5'}</span> · <span>🌟 ${srsCount} từ nắm vững</span>`;
+      }
+    } catch {}
+  </script>
+</body>
+</html>

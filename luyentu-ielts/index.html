@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuyệnTừ IELTS — Flashcard Động Band 7.0–8.5+, SRS & Mini Game</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" id="btnBrandHome" class="brand">
+          <span id="navAvatar" class="brand-logo">🎓</span>
+          <span>
+            <span class="brand-title">LuyệnTừ IELTS</span>
+            <span id="navUserSub" class="brand-sub">IELTS Fighter · Target 7.5</span>
+          </span>
+        </button>
+
+        <nav class="nav-pills" aria-label="Điều hướng chính">
+          <button type="button" class="nav-btn active" data-nav="dashboard">🏠 Trang chủ</button>
+          <button type="button" class="nav-btn" data-nav="flashcard">🃏 Flashcard</button>
+          <button type="button" class="nav-btn" data-nav="games">🎮 Mini Game</button>
+          <button type="button" class="nav-btn" data-nav="studio">✨ Thêm Thẻ Động</button>
+          <button type="button" class="nav-btn" data-nav="shop">🛍️ Hồ Sơ & Theme</button>
+        </nav>
+
+        <div class="topbar-stats">
+          <span class="stat-chip streak" title="Chuỗi ngày học liên tiếp">🔥 <span id="statStreak">1</span></span>
+          <span class="stat-chip coins" title="Xu thưởng đổi Theme & Danh hiệu">💰 <span id="statCoins">50</span></span>
+          <span class="stat-chip band" title="Ước lượng Lexical Band hiện tại">🎯 <span id="statBand">Band 5.5</span></span>
+          <button type="button" id="btnGlobalAccent" class="icon-btn" title="Đổi giọng đọc Anh-Anh (UK) / Anh-Mỹ (US)">🎧 UK</button>
+          <button type="button" id="btnGlobalSfx" class="icon-btn" title="Bật/tắt hiệu ứng âm thanh">🔊</button>
+          <a id="btnSwitchApp" href="../luyentu-lop5/index.html" class="switch-app-btn" title="Chuyển nhanh sang Học Từ Cho Ca">🎒 Học Từ Cho Ca ⇄</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainView" class="main-container"></main>
+  </div>
+
+  <!-- Zero-dependency modular scripts (works on both file:// and http://localhost:8766) -->
+  <script src="js/data-decks.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/flashcard-engine.js"></script>
+  <script src="js/deck-studio.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
