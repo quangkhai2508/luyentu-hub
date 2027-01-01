@@ -1153,6 +1153,145 @@ button {
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
 }
 
+/* Meme Rewards & Achievements */
+.meme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 15px;
+}
+
+.meme-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.meme-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.meme-card.rarity-rare      { border-color: #3b82f6; }
+.meme-card.rarity-epic      { border-color: #a855f7; }
+.meme-card.rarity-legendary { border-color: #f59e0b; }
+.meme-card.rarity-mythic    { border-color: #ec4899; box-shadow: 0 6px 22px rgba(236, 72, 153, 0.18); }
+
+.meme-thumb-wrap {
+  position: relative;
+  width: 100%;
+  height: 158px;
+  background: #0f172a;
+  overflow: hidden;
+  cursor: pointer;
+}
+.meme-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.meme-card.locked .meme-thumb-wrap img {
+  filter: grayscale(0.65) brightness(0.72) blur(1.5px);
+}
+.meme-card:hover .meme-thumb-wrap img {
+  transform: scale(1.05);
+}
+.meme-lock-badge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.34);
+  font-size: 30px;
+  color: #ffffff;
+  pointer-events: none;
+}
+.rarity-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(4px);
+}
+.meme-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+.ach-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.ach-card.ready {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+}
+.ach-card.claimed {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.07);
+}
+.ach-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--surface-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.meme-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.meme-modal-box {
+  background: var(--surface);
+  border: 3px solid #f59e0b;
+  border-radius: 22px;
+  max-width: 520px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: popIn 0.22s ease-out;
+}
+.meme-modal-box img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  background: #0f172a;
+  display: block;
+}
+
 .toast {
   position: fixed;
   bottom: 22px;

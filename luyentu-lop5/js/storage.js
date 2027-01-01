@@ -27,6 +27,9 @@ window.LuyenTuKids = window.LuyenTuKids || {};
         ownedAvatars: ['🚀', '🦊'],
         ownedThemes: ['default'],
         ownedTitles: ['Nhà Thám Hiểm Nhí'],
+        ownedMemes: [],
+        equippedMeme: null,
+        claimedAchievements: [],
         bestScores: {
           quiz: 0,
           matching: 0,
@@ -62,6 +65,8 @@ window.LuyenTuKids = window.LuyenTuKids || {};
         customDecks: Array.isArray(parsed.customDecks) ? parsed.customDecks : []
       };
       merged.profile.bestScores = Object.assign(base.profile.bestScores, (parsed.profile && parsed.profile.bestScores) || {});
+      merged.profile.ownedMemes = Array.isArray(merged.profile.ownedMemes) ? merged.profile.ownedMemes : [];
+      merged.profile.claimedAchievements = Array.isArray(merged.profile.claimedAchievements) ? merged.profile.claimedAchievements : [];
       if (merged.profile.name === 'Bé Lớp 5') {
         merged.profile.name = 'Ca';
       }
